@@ -21,7 +21,7 @@ st.set_page_config(page_title="TeaPro AI Optimizer", layout="wide", initial_side
 # --- Font Fix for Sinhala & Tamil & LaTeX Error Fix ---
 # Disabling LaTeX to prevent rendering issues in specific environments
 # Path to the font file located inside the project's fonts folder
-font_path = "fonts/Nirmala.ttf" 
+font_path = "Nirmala.ttf" 
 
 if os.path.exists(font_path):
     # Load the specific font file
