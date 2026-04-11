@@ -1,6 +1,8 @@
 🍃 Tea Quality AI Optimizer (XAI)
 An end-to-end AI-powered dashboard designed to monitor and optimize tea drying processes using Machine Learning and Explainable AI (XAI). This system predicts the quality score of tea based on real-time environmental parameters.
 
+Live Link:https://xai-tea-process-optimizer.streamlit.app/
+
 🚀 Key Features
 Multi-Tab Dashboard: Modular design including Process Monitoring, Optimization, Profit Analysis, and Research Insights.
 
@@ -24,3 +26,4 @@ XAI Framework: SHAP
 Data Visualization: Plotly, Matplotlib
 
 Language Support: Python-i18n logic
+
