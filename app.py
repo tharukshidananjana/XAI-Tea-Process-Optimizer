@@ -7,21 +7,38 @@ import matplotlib.pyplot as plt
 import matplotlib
 import plotly.graph_objects as go
 import plotly.express as px
+import os
 from matplotlib.font_manager import FontProperties
 from scipy.optimize import minimize
 from fpdf import FPDF
 import base64
 import random
 
+
 # --- Page Config ---
 st.set_page_config(page_title="TeaPro AI Optimizer", layout="wide", initial_sidebar_state="expanded")
 
 # --- Font Fix for Sinhala & Tamil & LaTeX Error Fix ---
 # Disabling LaTeX to prevent rendering issues in specific environments
+# Path to the font file located inside the project's fonts folder
+font_path = "fonts/Nirmala.ttf" 
+
+if os.path.exists(font_path):
+    # Load the specific font file
+    f_prop = FontProperties(fname=font_path, size=12)
+    # Set Nirmala UI as the default font for all charts
+    plt.rcParams['font.family'] = 'sans-serif'
+    plt.rcParams['font.sans-serif'] = ['Nirmala UI']
+else:
+    # Fallback to default sans-serif if the font file is missing
+    f_prop = FontProperties(family='sans-serif', size=12)
+
+# Configuration to prevent LaTeX rendering errors and handle symbols correctly
 matplotlib.rcParams['text.usetex'] = False
 matplotlib.rcParams['mathtext.fontset'] = 'custom'
 matplotlib.rcParams['mathtext.default'] = 'regular'
-matplotlib.rcParams['axes.unicode_minus'] = False 
+matplotlib.rcParams['axes.unicode_minus'] = False
+
 
 # Load font properties for multilingual support
 f_prop = FontProperties(family='Nirmala UI', size=12)
