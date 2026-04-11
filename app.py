@@ -24,21 +24,26 @@ st.set_page_config(page_title="TeaPro AI Optimizer", layout="wide", initial_side
 font_path = "Nirmala.ttf" 
 
 if os.path.exists(font_path):
-    # Load the specific font file
-    f_prop = FontProperties(fname=font_path, size=12)
-    # Set Nirmala UI as the default font for all charts
+    # Load the specific font file properties
+    f_prop = FontProperties(fname=font_path)
+    # Automatically retrieve the internal font name from the file
+    font_name = f_prop.get_name()
+    
+    # Apply the loaded font as the primary sans-serif font for all Matplotlib charts
     plt.rcParams['font.family'] = 'sans-serif'
-    plt.rcParams['font.sans-serif'] = [f_prop.get_name()]
+    plt.rcParams['font.sans-serif'] = [font_name]
 else:
-    # Fallback to default sans-serif if the font file is missing
+    # Fallback to default system sans-serif font if the file is missing
     f_prop = FontProperties(family='sans-serif', size=12)
 
-# Configuration to prevent LaTeX rendering errors and handle symbols correctly
+# --- Matplotlib Rendering Settings ---
+# Disable LaTeX to prevent rendering issues in specific server environments
 matplotlib.rcParams['text.usetex'] = False
+# Use custom math font settings to handle symbols correctly without LaTeX
 matplotlib.rcParams['mathtext.fontset'] = 'custom'
 matplotlib.rcParams['mathtext.default'] = 'regular'
+# Ensure minus signs and special characters are displayed correctly
 matplotlib.rcParams['axes.unicode_minus'] = False
-
 
 # Load font properties for multilingual support
 f_prop = FontProperties(family='Nirmala UI', size=12)
