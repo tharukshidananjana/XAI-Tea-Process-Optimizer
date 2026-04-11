@@ -28,7 +28,7 @@ if os.path.exists(font_path):
     f_prop = FontProperties(fname=font_path, size=12)
     # Set Nirmala UI as the default font for all charts
     plt.rcParams['font.family'] = 'sans-serif'
-    plt.rcParams['font.sans-serif'] = ['Nirmala UI']
+    plt.rcParams['font.sans-serif'] = [f_prop.get_name()]
 else:
     # Fallback to default sans-serif if the font file is missing
     f_prop = FontProperties(family='sans-serif', size=12)
